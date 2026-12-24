@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramzan Wood Works — Custom Carpentry & Woodwork</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display for subtle editorial elegance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        wood: {
+                            50: '#FAF8F5',   /* Warm cream background */
+                            100: '#F2ECE4',  /* Soft sand */
+                            200: '#E3D7C7',  /* Light oak border */
+                            300: '#CEB99E',  /* Raw pine */
+                            400: '#B5946F',  /* Golden cedar */
+                            500: '#9A744C',  /* Warm walnut */
+                            600: '#7D5A37',  /* Deep teak */
+                            700: '#624529',  /* Rich mahogany */
+                            800: '#49331F',  /* Espresso bark */
+                            900: '#2E2013',  /* Dark charcoal wood */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle wood grain texture overlay for minimalist depth */
+        body {
+            background-color: #FAF8F5;
+            color: #2E2013;
+        }
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        .page-section.active {
+            display: block;
+        }
+        /* Urdu RTL Font & Line Height Adjustments */
+        html[lang="ur"] body {
+            font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif;
+            line-height: 2;
+        }
+        html[lang="ur"] .font-serif {
+            font-family: 'Noto Nastaliq Urdu', 'Playfair Display', serif;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom minimalist range slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            background: #E3D7C7;
+            border-radius: 999px;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #624529;
+            margin-top: -7px;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-wood-200 selection:text-wood-900 min-h-screen flex flex-col">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-wood-50/90 backdrop-blur-md border-b border-wood-200/70">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                <div class="w-9 h-9 rounded-lg bg-wood-800 text-wood-50 flex items-center justify-center shadow-sm group-hover:bg-wood-700 transition-colors">
+                    <!-- Minimalist Chisel/Woodwork Icon -->
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3v18"></path>
+                        <path d="M5 8h14"></path>
+                        <path d="M7 16h10"></path>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-serif text-xl tracking-tight text-wood-900 block leading-none">Ramzan Wood Works</span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-wood-500 mt-1 block">Chungi Amar Sidhu, Lahore</span>
+                </div>
+            </button>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-wood-600">
+                <button onclick="navigateTo('home')" data-nav="home" data-i18n="nav_home" class="nav-link hover:text-wood-900 transition-colors py-1">Home</button>
+                <button onclick="navigateTo('services')" data-nav="services" data-i18n="nav_services" class="nav-link hover:text-wood-900 transition-colors py-1">Services</button>
+                <button onclick="navigateTo('calculator')" data-nav="calculator" data-i18n="nav_estimator" class="nav-link hover:text-wood-900 transition-colors py-1">Estimator</button>
+                <button onclick="toggleLanguage()" id="lang-toggle-btn" class="px-3.5 py-1.5 rounded-full border border-wood-300 text-wood-800 hover:bg-wood-100 transition-colors text-xs font-medium">اردو</button>
+                <button onclick="navigateTo('booking')" data-nav="booking" data-i18n="nav_book" class="px-5 py-2.5 rounded-full bg-wood-800 text-wood-50 hover:bg-wood-700 transition-all shadow-sm">Book Work</button>
+            </nav>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-wood-800 hover:bg-wood-100 focus:outline-none" aria-label="Toggle Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-wood-50 border-b border-wood-200 px-5 pt-2 pb-5 space-y-2">
+            <button onclick="navigateTo('home')" data-i18n="nav_home" class="block w-full text-left px-4 py-2.5 rounded-lg text-wood-800 hover:bg-wood-100 font-medium">Home</button>
+            <button onclick="navigateTo('services')" data-i18n="nav_services" class="block w-full text-left px-4 py-2.5 rounded-lg text-wood-800 hover:bg-wood-100 font-medium">Services & Portfolio</button>
+            <button onclick="navigateTo('calculator')" data-i18n="nav_estimator" class="block w-full text-left px-4 py-2.5 rounded-lg text-wood-800 hover:bg-wood-100 font-medium">Cost Estimator</button>
+            <button onclick="toggleLanguage()" id="lang-toggle-mobile" class="block w-full text-center px-4 py-2.5 rounded-lg border border-wood-300 text-wood-800 hover:bg-wood-100 font-medium text-sm">اردو / English</button>
+            <button onclick="navigateTo('booking')" data-i18n="nav_book" class="block w-full text-center mt-2 px-4 py-3 rounded-xl bg-wood-800 text-wood-50 font-medium">Book a Carpenter</button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow">
+
+        <!-- =========================================
+             PAGE 1: HOME
+             ========================================= -->
+        <section id="page-home" class="page-section active">
+            <!-- Hero Section -->
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-20 md:pt-24 md:pb-28">
+                <div class="grid md:grid-cols-12 gap-12 items-center">
+                    <div class="md:col-span-7 space-y-6">
+                        <span data-i18n="hero_badge" class="inline-block px-3.5 py-1 rounded-full bg-wood-100 border border-wood-200 text-wood-700 text-xs font-medium tracking-wider uppercase">
+                            Bespoke Carpentry & Joinery
+                        </span>
+                        <h1 data-i18n="hero_title" class="font-serif text-4xl sm:text-5xl lg:text-6xl text-wood-900 leading-[1.12] tracking-tight">
+                            Quiet craftsmanship shaped in <span class="italic text-wood-600">solid wood.</span>
+                        </h1>
+                        <p data-i18n="hero_desc" class="text-wood-600 text-base sm:text-lg leading-relaxed max-w-xl">
+                            From custom kitchens and wardrobes to doors, shelving, and precision wood repairs—every joint is built to last a lifetime with honest materials and clean lines.
+                        </p>
+                        <div class="flex flex-wrap gap-4 pt-3">
+                            <button onclick="navigateTo('calculator')" data-i18n="hero_cta_calc" class="px-7 py-3.5 rounded-full bg-wood-800 text-wood-50 hover:bg-wood-700 transition-all shadow-sm font-medium text-sm">
+                                Estimate Project Cost
+                            </button>
+                            <button onclick="navigateTo('booking')" data-i18n="hero_cta_book" class="px-7 py-3.5 rounded-full bg-transparent border border-wood-300 text-wood-800 hover:bg-wood-100 transition-all font-medium text-sm">
+                                Schedule a Visit
+                            </button>
+                        </div>
+                    <span data-i18n="calc_badge" class="text-xs uppercase tracking-[0.2em] text-wood-500 font-medium">Transparent Pricing</span>
+                    <h2 data-i18n="calc_title" class="font-serif text-3xl sm:text-4xl text-wood-900 mt-2">Woodwork Cost Estimator</h2>
+                    <p data-i18n="calc_desc" class="text-wood-600 mt-3">Adjust the project type, material quality, and approximate size to get an instant ballpark estimate before booking.</p>
+                </div>
+
+                    <!-- Minimalist Architectural Card -->
+                    <div class="md:col-span-5">
+                        <div class="relative rounded-3xl overflow-hidden bg-wood-200 aspect-[4/5] shadow-sm border border-wood-200">
+                            <img 
+                                src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=900&q=80" 
+                                onerror="this.src='https://placehold.co/600x750/E3D7C7/49331F?text=Custom+Woodwork'"
+                                alt="Minimalist wooden interior craftsmanship" 
+                                class="w-full h-full object-cover object-center"
+                            >
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-wood-900/80 via-wood-900/30 to-transparent p-6 text-wood-50">
+                                <p class="font-serif text-lg">Ramzan Wood Works</p>
+                                <p class="text-xs text-wood-100/80 mt-1">Doors, Windows, Kitchen Cabinets, Wardrobes & All Furniture</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Philosophy / Stats Strip -->
+            <div class="border-y border-wood-200/80 bg-wood-100/50">
+                <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <p class="font-serif text-xl sm:text-2xl text-wood-900">Ramzan</p>
+                        <p class="text-xs text-wood-600 mt-1">0301-5357255</p>
+                        <p class="text-xs text-wood-600">0346-9499944</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-xl sm:text-2xl text-wood-900">Farman</p>
+                        <p class="text-xs text-wood-600 mt-1">0301-4589901</p>
+                        <p class="text-[10px] uppercase tracking-wider text-green-700 font-medium mt-0.5">WhatsApp Available</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-xl sm:text-2xl text-wood-900">Rizwan</p>
+                        <p class="text-xs text-wood-600 mt-1">0322-8716896</p>
+                        <p class="text-[10px] uppercase tracking-wider text-wood-500 mt-0.5">Direct Call</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-xl sm:text-2xl text-wood-900">Location</p>
+                        <p class="text-xs text-wood-600 mt-1">Main Ferozepur Road, Bank Stop</p>
+                        <p class="text-xs text-wood-600">Chungi Amar Sidhu, Lahore</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             PAGE 2: SERVICES & PORTFOLIO
+             ========================================= -->
+        <section id="page-services" class="page-section">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-24">
+                <div class="max-w-2xl mb-14">
+                    <span class="text-xs uppercase tracking-[0.2em] text-wood-500 font-medium">What We Do</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-wood-900 mt-2">Every kind of woodwork, crafted cleanly.</h2>
+                    <p class="text-wood-600 mt-3 leading-relaxed">Whether it is a single door repair or a full home interior, we handle sourcing, cutting, joinery, and finishing.</p>
+                </div>
+
+                <!-- Services Grid -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Service Card 1 -->
+                    <div class="p-8 rounded-2xl bg-white border border-wood-200/80 hover:border-wood-400 transition-all shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-wood-100 text-wood-700 flex items-center justify-center mb-5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 6v12M16 6v12"/></svg>
+                            </div>
+                            <h3 class="font-serif text-xl text-wood-900">Custom Wardrobes & Closets</h3>
+                            <p class="text-sm text-wood-600 mt-2.5 leading-relaxed">Sliding or hinged floor-to-ceiling wardrobes designed to maximize storage with minimalist flush handles.</p>
+                        </div>
+                        <button onclick="selectServiceAndEstimate('wardrobe')" class="mt-6 text-xs uppercase tracking-wider font-semibold text-wood-700 hover:text-wood-900 inline-flex items-center gap-1.5">
+                            Estimate this <span>&rarr;</span>
+                        </button>
+                    </div>
+
+                    <!-- Service Card 2 -->
+                    <div class="p-8 rounded-2xl bg-white border border-wood-200/80 hover:border-wood-400 transition-all shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-wood-100 text-wood-700 flex items-center justify-center mb-5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>
+                            </div>
+                            <h3 class="font-serif text-xl text-wood-900">Modular Kitchens & Cabinets</h3>
+                            <p class="text-sm text-wood-600 mt-2.5 leading-relaxed">Durable plywood and solid wood cabinetry with soft-close hinges, clean veneers, and smart drawer organizers.</p>
+                        </div>
+                        <button onclick="selectServiceAndEstimate('kitchen')" class="mt-6 text-xs uppercase tracking-wider font-semibold text-wood-700 hover:text-wood-900 inline-flex items-center gap-1.5">
+                            Estimate this <span>&rarr;</span>
+                        </button>
+                    </div>
+
+                    <!-- Service Card 3 -->
+                    <div class="p-8 rounded-2xl bg-white border border-wood-200/80 hover:border-wood-400 transition-all shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-wood-100 text-wood-700 flex items-center justify-center mb-5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17H5V4a1 1 0 0 1 1-1z"/><circle cx="15" cy="12" r="1"/></svg>
+                            </div>
+                            <h3 class="font-serif text-xl text-wood-900">Doors, Frames & Paneling</h3>
+                            <p class="text-sm text-wood-600 mt-2.5 leading-relaxed">Main entrance solid wood doors, interior flush doors, slatted acoustic walls, and seamless door frame fitting.</p>
+                        </div>
+                        <button onclick="selectServiceAndEstimate('doors')" class="mt-6 text-xs uppercase tracking-wider font-semibold text-wood-700 hover:text-wood-900 inline-flex items-center gap-1.5">
+                            Estimate this <span>&rarr;</span>
+                        </button>
+                    </div>
+
+                    <!-- Service Card 4 -->
+                    <div class="p-8 rounded-2xl bg-white border border-wood-200/80 hover:border-wood-400 transition-all shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-wood-100 text-wood-700 flex items-center justify-center mb-5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 10h18M5 10v8M19 10v8M7 10V6h10v4"/></svg>
+                            </div>
+                            <h3 class="font-serif text-xl text-wood-900">Bespoke Furniture</h3>
+                            <p class="text-sm text-wood-600 mt-2.5 leading-relaxed">Dining tables, bed frames, study desks, coffee tables, and floating TV consoles built to your exact room dimensions.</p>
+                        </div>
+                        <button onclick="selectServiceAndEstimate('furniture')" class="mt-6 text-xs uppercase tracking-wider font-semibold text-wood-700 hover:text-wood-900 inline-flex items-center gap-1.5">
+                            Estimate this <span>&rarr;</span>
+                        </button>
+                    </div>
+
+                    <!-- Service Card 5 -->
+                    <div class="p-8 rounded-2xl bg-white border border-wood-200/80 hover:border-wood-400 transition-all shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-wood-100 text-wood-700 flex items-center justify-center mb-5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 19h18M5 19V5l7 3 7-3v14"/></svg>
+                            </div>
+                            <h3 class="font-serif text-xl text-wood-900">Wooden Flooring & Decks</h3>
+                            <p class="text-sm text-wood-600 mt-2.5 leading-relaxed">Engineered hardwood installation, laminate flooring, stair treads, and weather-resistant outdoor timber decks.</p>
+                        </div>
+                        <button onclick="selectServiceAndEstimate('flooring')" class="mt-6 text-xs uppercase tracking-wider font-semibold text-wood-700 hover:text-wood-900 inline-flex items-center gap-1.5">
+                            Estimate this <span>&rarr;</span>
+                        </button>
+                    </div>
+
+                    <!-- Service Card 6 -->
+                    <div class="p-8 rounded-2xl bg-white border border-wood-200/80 hover:border-wood-400 transition-all shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-wood-100 text-wood-700 flex items-center justify-center mb-5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                            </div>
+                            <h3 class="font-serif text-xl text-wood-900">Repairs & Restoration</h3>
+                            <p class="text-sm text-wood-600 mt-2.5 leading-relaxed">Re-polishing, hinge replacements, lock installation, fixing squeaky frames, and restoring vintage wooden furniture.</p>
+                        </div>
+                        <button onclick="selectServiceAndEstimate('repairs')" class="mt-6 text-xs uppercase tracking-wider font-semibold text-wood-700 hover:text-wood-900 inline-flex items-center gap-1.5">
+                            Estimate this <span>&rarr;</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             PAGE 3: COST ESTIMATOR CALCULATOR
+             ========================================= -->
+        <section id="page-calculator" class="page-section">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8 py-16 md:py-24">
+                <div class="max-w-2xl mb-12">
+                    <span class="text-xs uppercase tracking-[0.2em] text-wood-500 font-medium">Transparent Pricing</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-wood-900 mt-2">Woodwork Cost Estimator</h2>
+                    <p class="text-wood-600 mt-3">Adjust the project type, material quality, and approximate size to get an instant ballpark estimate before booking.</p>
+                </div>
+
+                <div class="grid md:grid-cols-12 gap-8 items-start">
+                    <!-- Controls Panel -->
+                    <div class="md:col-span-7 bg-white rounded-3xl p-7 sm:p-9 border border-wood-200/80 shadow-sm space-y-7">
+                        
+                        <!-- Currency & Work Type -->
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="calc-type" class="block text-xs uppercase tracking-wider font-medium text-wood-600 mb-2">Type of Work</label>
+                                <select id="calc-type" onchange="calculateEstimate()" class="w-full rounded-xl bg-wood-50 border border-wood-200 px-4 py-3 text-sm text-wood-900 focus:outline-none focus:border-wood-500">
+                                    <option value="wardrobe" data-rate="1400" data-unit="sq ft">Wardrobe / Almirah (per sq ft)</option>
+                                    <option value="kitchen" data-rate="1800" data-unit="sq ft">Kitchen Cabinets (per sq ft)</option>
+                                    <option value="doors" data-rate="28000" data-unit="door">Door & Frame (per unit)</option>
+                                    <option value="furniture" data-rate="22000" data-unit="item">Custom Furniture (per piece)</option>
+                                    <option value="flooring" data-rate="450" data-unit="sq ft">Wooden Flooring (per sq ft)</option>
+                                    <option value="repairs" data-rate="1500" data-unit="hour">Repairs & Polish (per hour)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="calc-wood" class="block text-xs uppercase tracking-wider font-medium text-wood-600 mb-2">Material Grade</label>
+                                <select id="calc-wood" onchange="calculateEstimate()" class="w-full rounded-xl bg-wood-50 border border-wood-200 px-4 py-3 text-sm text-wood-900 focus:outline-none focus:border-wood-500">
+                                    <option value="1.0">Partal / Commercial Ply (Standard)</option>
+                                    <option value="1.35">Ash / Oak Veneer (Mid-Range)</option>
+                                    <option value="1.75">Solid Diar / Sheesham / Teak (Premium)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Size / Quantity Slider -->
+                        <div>
+                            <div class="flex justify-between items-end mb-3">
+                                <label for="calc-size" class="text-xs uppercase tracking-wider font-medium text-wood-600">
+                                    Approximate Size / Quantity
+                                </label>
+                                <span class="font-serif text-2xl text-wood-900">
+                                    <span id="calc-size-display">20</span>
+                                    <span id="calc-unit-display" class="text-sm font-sans text-wood-500 ml-1">sq ft</span>
+                                </span>
+                            </div>
+                            <input id="calc-size" type="range" min="1" max="150" value="20" oninput="calculateEstimate()" class="w-full">
+                            <div class="flex justify-between text-[11px] text-wood-400 mt-1.5">
+                                <span>Small</span>
+                                <span>Medium</span>
+                                <span>Large</span>
+                            </div>
+                        </div>
+
+                        <!-- Finish & Add-ons -->
+                        <div>
+                            <span class="block text-xs uppercase tracking-wider font-medium text-wood-600 mb-3">Finishing & Options</span>
+                            <div class="grid sm:grid-cols-2 gap-3">
+                                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-wood-200 bg-wood-50/50 cursor-pointer hover:bg-wood-100/60 transition-colors">
+                                    <input type="checkbox" id="opt-polish" onchange="calculateEstimate()" class="w-4 h-4 accent-wood-800 rounded">
+                                    <span class="text-sm text-wood-800">Matte Oil / Polish (+15%)</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-wood-200 bg-wood-50/50 cursor-pointer hover:bg-wood-100/60 transition-colors">
+                                    <input type="checkbox" id="opt-hardware" onchange="calculateEstimate()" class="w-4 h-4 accent-wood-800 rounded">
+                                    <span class="text-sm text-wood-800">Soft-Close Hardware (+10%)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Summary Card -->
+                    <div class="md:col-span-5 bg-wood-900 text-wood-50 rounded-3xl p-8 shadow-md sticky top-28">
+                        <span data-i18n="calc_est_label" class="text-xs uppercase tracking-[0.2em] text-wood-300">Estimated Total</span>
+                        <div class="mt-3 flex items-baseline gap-2">
+                            <span id="calc-total" class="font-serif text-4xl sm:text-5xl tracking-tight">Rs. 28,000</span>
+                            <span class="text-xs text-wood-300">approx.</span>
+                        </div>
+                        <p class="text-xs text-wood-300/90 mt-2 leading-relaxed">
+                            Final pricing is confirmed after an on-site measurement and material sample review.
+                        </p>
+
+                        <div class="border-t border-wood-700/80 my-6 pt-5 space-y-3 text-sm">
+                            <div class="flex justify-between text-wood-200">
+                                <span>Base Work & Labor</span>
+                                <span id="breakdown-base">Rs. 28,000</span>
+                            </div>
+                            <div class="flex justify-between text-wood-200">
+                                <span>Finish & Hardware</span>
+                                <span id="breakdown-addons">Rs. 0</span>
+                            </div>
+                        </div>
+
+                        <button onclick="sendEstimateToBooking()" data-i18n="calc_btn_book" class="w-full py-3.5 rounded-full bg-wood-100 text-wood-900 hover:bg-white transition-colors font-medium text-sm shadow-sm">
+                            Book This Estimate
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             PAGE 4: BOOKING FORM
+             ========================================= -->
+        <section id="page-booking" class="page-section">
+            <div class="max-w-3xl mx-auto px-5 sm:px-8 py-16 md:py-24">
+                <div class="text-center mb-12">
+                    <span class="text-xs uppercase tracking-[0.2em] text-wood-500 font-medium">Schedule a Visit</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-wood-900 mt-2">Book Your Woodwork</h2>
+                    <p class="text-wood-600 mt-3 max-w-lg mx-auto">Tell us a bit about your project and preferred date. We will reach out to confirm the on-site measurement.</p>
+                </div>
+
+                <!-- Booking Form Card -->
+                <div class="bg-white rounded-3xl p-7 sm:p-10 border border-wood-200/80 shadow-sm">
+                    <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-6">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="book-name" class="block text-xs uppercase tracking-wider font-medium text-wood-600 mb-2">Full Name *</label>
+                                <input id="book-name" type="text" required placeholder="e.g. Ali Hassan" class="w-full rounded-xl bg-wood-50 border border-wood-200 px-4 py-3 text-sm text-wood-900 focus:outline-none focus:border-wood-500">
+                            </div>
+                            <div>
+                                <label for="book-phone" class="block text-xs uppercase tracking-wider font-medium text-wood-600 mb-2">Phone / WhatsApp *</label>
+                                <input id="book-phone" type="tel" required placeholder="+92 300 0000000" class="w-full rounded-xl bg-wood-50 border border-wood-200 px-4 py-3 text-sm text-wood-900 focus:outline-none focus:border-wood-500">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="book-date" class="block text-xs uppercase tracking-wider font-medium text-wood-600 mb-2">Preferred Date *</label>
+                                <input id="book-date" type="date" required class="w-full rounded-xl bg-wood-50 border border-wood-200 px-4 py-3 text-sm text-wood-900 focus:outline-none focus:border-wood-500">
+                            </div>
+                            <div>
+                                <label for="book-service" class="block text-xs uppercase tracking-wider font-medium text-wood-600 mb-2">Service Needed</label>
+                                <input id="book-service" type="text" placeholder="e.g. Custom Wardrobe" class="w-full rounded-xl bg-wood-50 border border-wood-200 px-4 py-3 text-sm text-wood-900 focus:outline-none focus:border-wood-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="book-address" class="block text-xs uppercase tracking-wider font-medium text-wood-600 mb-2">Site Address / Area *</label>
+                            <input id="book-address" type="text" required placeholder="Street, Sector, City" class="w-full rounded-xl bg-wood-50 border border-wood-200 px-4 py-3 text-sm text-wood-900 focus:outline-none focus:border-wood-500">
+                        </div>
+
+                        <div>
+                            <label for="book-notes" class="block text-xs uppercase tracking-wider font-medium text-wood-600 mb-2">Project Details & Estimate</label>
+                            <textarea id="book-notes" rows="4" placeholder="Share dimensions, wood preference, or any special requests..." class="w-full rounded-xl bg-wood-50 border border-wood-200 px-4 py-3 text-sm text-wood-900 focus:outline-none focus:border-wood-500"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-full bg-wood-800 text-wood-50 hover:bg-wood-700 transition-all font-medium text-sm shadow-sm">
+                            Confirm Booking Request
+                        </button>
+                    </form>
+
+                    <!-- Confirmation State (Hidden by default) -->
+                    <div id="booking-success" class="hidden text-center py-8 space-y-4">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-wood-100 text-wood-800 flex items-center justify-center">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <h3 class="font-serif text-2xl text-wood-900">Booking Request Received</h3>
+                        <p id="booking-summary-text" class="text-sm text-wood-600 max-w-md mx-auto leading-relaxed"></p>
+                        <button onclick="resetBookingForm()" class="mt-4 px-6 py-2.5 rounded-full border border-wood-300 text-wood-800 hover:bg-wood-100 text-sm font-medium transition-colors">
+                            Submit Another Request
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Minimalist Footer -->
+    <footer class="border-t border-wood-200/80 bg-wood-100/40 py-10 mt-auto">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-wood-500">
+            <p>&copy; 2026 Ramzan Wood Works — Bank Stop, Chungi Amar Sidhu, Lahore.</p>
+            <div class="flex gap-6">
+                <button onclick="navigateTo('home')" class="hover:text-wood-800">Home</button>
+                <button onclick="navigateTo('services')" class="hover:text-wood-800">Services</button>
+                <button onclick="navigateTo('calculator')" class="hover:text-wood-800">Estimator</button>
+                <button onclick="navigateTo('booking')" class="hover:text-wood-800">Book</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // --- Language Switcher (English / اردو) ---
+        let currentLang = 'en';
+        const translations = {
+            en: {
+                nav_home: 'Home',
+                nav_services: 'Services',
+                nav_estimator: 'Estimator',
+                nav_book: 'Book Work',
+                hero_badge: 'Bespoke Carpentry & Joinery',
+                hero_title: 'Quiet craftsmanship shaped in <span class="italic text-wood-600">solid wood.</span>',
+                hero_desc: 'From custom kitchens and wardrobes to doors, shelving, and precision wood repairs—every joint is built to last a lifetime with honest materials and clean lines.',
+                hero_cta_calc: 'Estimate Project Cost',
+                hero_cta_book: 'Schedule a Visit',
+                calc_badge: 'Transparent Pricing',
+                calc_title: 'Woodwork Cost Estimator',
+                calc_desc: 'Adjust the project type, material quality, and approximate size to get an instant ballpark estimate before booking.',
+                calc_est_label: 'Estimated Total',
+                calc_btn_book: 'Book This Estimate'
+            },
+            ur: {
+                nav_home: 'ہوم',
+                nav_services: 'خدمات',
+                nav_estimator: 'تخمینہ',
+                nav_book: 'بکنگ کروائیں',
+                hero_badge: 'معیاری لکڑی کا کام اور کارپینٹری',
+                hero_title: 'ٹھوس لکڑی میں <span class="italic text-wood-300">نفاست اور مضبوطی</span> کی پہچان۔',
+                hero_desc: 'کچن کیبنٹ، الماریوں، دروازوں، کھڑکیوں اور ہر قسم کے فرنیچر کی تیاری اور مرمت کا کام تسلی بخش اور مناسب قیمت پر کیا جاتا ہے۔',
+                hero_cta_calc: 'قیمت کا تخمینہ لگائیں',
+                hero_cta_book: 'وزٹ بک کروائیں',
+                calc_badge: 'شفاف ریٹس (روپے)',
+                calc_title: 'لکڑی کے کام کا تخمینہ کیلکولیٹر',
+                calc_desc: 'اپنے کام کی قسم، لکڑی کا معیار اور سائز منتخب کر کے فوری تخمینہ حاصل کریں۔',
+                calc_est_label: 'تخمینی کل لاگت',
+                calc_btn_book: 'اس تخمینے کے ساتھ بک کریں'
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ur' : 'en';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ur' ? 'rtl' : 'ltr';
+
+            const t = translations[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) {
+                    el.innerHTML = t[key];
+                }
+            });
+
+            const toggleBtn = document.getElementById('lang-toggle-btn');
+            if (toggleBtn) toggleBtn.textContent = currentLang === 'en' ? 'اردو' : 'English';
+        }
+
+        // --- Navigation Logic ---
+        function navigateTo(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected page
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Update desktop active nav styling
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.dataset.nav === pageId) {
+                    link.classList.add('text-wood-900', 'font-semibold', 'border-b', 'border-wood-800');
+                } else {
+                    link.classList.remove('text-wood-900', 'font-semibold', 'border-b', 'border-wood-800');
+                }
+            });
+
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+
+            // Scroll smoothly to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // --- Services -> Calculator Shortcut ---
+        function selectServiceAndEstimate(serviceKey) {
+            const typeSelect = document.getElementById('calc-type');
+            typeSelect.value = serviceKey;
+            calculateEstimate();
+            navigateTo('calculator');
+        }
+
+        // --- Cost Estimator Logic ---
+        function calculateEstimate() {
+            const typeSelect = document.getElementById('calc-type');
+            const selectedOption = typeSelect.options[typeSelect.selectedIndex];
+            const baseRate = parseFloat(selectedOption.dataset.rate);
+            const unitLabel = selectedOption.dataset.unit;
+
+            const woodMultiplier = parseFloat(document.getElementById('calc-wood').value);
+            const sizeSlider = document.getElementById('calc-size');
+            const quantity = parseInt(sizeSlider.value, 10);
+
+            const hasPolish = document.getElementById('opt-polish').checked;
+            const hasHardware = document.getElementById('opt-hardware').checked;
+
+            // Update unit display
+            document.getElementById('calc-size-display').textContent = quantity;
+            document.getElementById('calc-unit-display').textContent = unitLabel === 'sq ft' ? 'sq ft' : `${unitLabel}${quantity > 1 ? 's' : ''}`;
+
+            // Calculate costs
+            const baseTotal = Math.round(baseRate * quantity * woodMultiplier);
+            let addonsRate = 0;
+            if (hasPolish) addonsRate += 0.15;
+            if (hasHardware) addonsRate += 0.10;
+            const addonsTotal = Math.round(baseTotal * addonsRate);
+            const grandTotal = baseTotal + addonsTotal;
+
+            // Render formatted numbers
+            const fmt = (num) => 'Rs. ' + num.toLocaleString('en-PK');
+            document.getElementById('breakdown-base').textContent = fmt(baseTotal);
+            document.getElementById('breakdown-addons').textContent = fmt(addonsTotal);
+            document.getElementById('calc-total').textContent = fmt(grandTotal);
+        }
+
+        // --- Send Estimate directly to Booking Form ---
+        function sendEstimateToBooking() {
+            const typeSelect = document.getElementById('calc-type');
+            const typeText = typeSelect.options[typeSelect.selectedIndex].text.split(' (')[0];
+            const woodSelect = document.getElementById('calc-wood');
+            const woodText = woodSelect.options[woodSelect.selectedIndex].text;
+            const qty = document.getElementById('calc-size').value;
+            const unit = document.getElementById('calc-unit-display').textContent;
+            const total = document.getElementById('calc-total').textContent;
+
+            document.getElementById('book-service').value = typeText;
+            document.getElementById('book-notes').value = `Estimated Project: ${typeText}\nMaterial: ${woodText}\nApprox. Size: ${qty} ${unit}\nEstimated Total: ${total}\n`;
+
+            navigateTo('booking');
+        }
+
+        // --- Booking Form Submission ---
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('book-name').value.trim();
+            const date = document.getElementById('book-date').value;
+            const service = document.getElementById('book-service').value || 'Custom Woodwork';
+
+            document.getElementById('booking-form').classList.add('hidden');
+            document.getElementById('booking-success').classList.remove('hidden');
+            document.getElementById('booking-summary-text').textContent =
+                `Thank you, ${name}. Your request for "${service}" on ${date} has been logged. Our carpenter will contact you shortly to confirm your visit.`;
+        }
+
+        function resetBookingForm() {
+            document.getElementById('booking-form').reset();
+            document.getElementById('booking-form').classList.remove('hidden');
+            document.getElementById('booking-success').classList.add('hidden');
+        }
+
+        // Initialize default state on load
+        window.addEventListener('DOMContentLoaded', () => {
+            // Set minimum booking date to today
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('book-date');
+            if (dateInput) dateInput.min = today;
+
+            calculateEstimate();
+            navigateTo('home');
+        });
+    </script>
+</body>
+</html>
