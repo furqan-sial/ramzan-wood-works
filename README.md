@@ -30,6 +30,8 @@ A minimalist, woodworking-themed 4-page web application built for **Ramzan Wood 
 ```text
 ├── index.html      # Complete 4-page website (markup, styles, and scripts)
 └── README.md       # Project documentation
+```
+
 ---
 
 ## 👨‍💻 Author & Credits
